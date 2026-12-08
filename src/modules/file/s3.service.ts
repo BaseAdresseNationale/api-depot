@@ -22,6 +22,10 @@ export class S3Service {
         secretAccessKey: this.configService.get<string>('S3_SECRET_KEY'),
       },
       endpoint: this.configService.get<string>('S3_ENDPOINT'),
+      // Depuis @aws-sdk 3.729, checksums CRC32 activés par défaut :
+      // on garde l'ancien comportement pour le stockage S3 compatible (OVH)
+      requestChecksumCalculation: 'WHEN_REQUIRED',
+      responseChecksumValidation: 'WHEN_REQUIRED',
     });
   }
 

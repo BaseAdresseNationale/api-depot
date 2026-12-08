@@ -23,7 +23,7 @@
     "lodash": "^4.18.1"
   },
   "dependencies": {
-    "@aws-sdk/client-s3": "^3.576.0",
+    "@aws-sdk/client-s3": "^3.1186.0",
     "@ban-team/formatter-bal": "^0.1.4",
     "@ban-team/validateur-bal": "^3.5.5",
     "@etalab/decoupage-administratif": "^6.0.0",
