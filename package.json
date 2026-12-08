@@ -45,7 +45,7 @@
     "csv-parser": "^3.0.0",
     "date-fns": "^3.6.0",
     "express-session": "^1.18.0",
-    "handlebars": "^4.7.8",
+    "handlebars": "^4.7.10",
     "hasha": "^5.2.2",
     "jsonwebtoken": "^9.0.2",
     "lodash": "^4.17.21",
