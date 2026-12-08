@@ -31,7 +31,9 @@ describe('MANDATAIRE MODULE', () => {
 
   beforeAll(async () => {
     // INIT DB
-    postgresContainer = await new PostgreSqlContainer().start();
+    postgresContainer = await new PostgreSqlContainer(
+      'postgres:13.3-alpine',
+    ).start();
     postgresClient = new Client({
       host: postgresContainer.getHost(),
       port: postgresContainer.getPort(),
@@ -80,7 +82,7 @@ describe('MANDATAIRE MODULE', () => {
   });
 
   afterEach(async () => {
-    await mandataireRepository.delete({});
+    await mandataireRepository.deleteAll();
   });
 
   it('GET /mandataires empty', async () => {

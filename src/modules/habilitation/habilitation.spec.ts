@@ -66,7 +66,9 @@ describe('HABILITATION MODULE', () => {
 
   beforeAll(async () => {
     // INIT DB
-    postgresContainer = await new PostgreSqlContainer().start();
+    postgresContainer = await new PostgreSqlContainer(
+      'postgres:13.3-alpine',
+    ).start();
     postgresClient = new Client({
       host: postgresContainer.getHost(),
       port: postgresContainer.getPort(),
@@ -120,10 +122,10 @@ describe('HABILITATION MODULE', () => {
   });
 
   afterEach(async () => {
-    await mandataireRepository.delete({});
-    await clientRepository.delete({});
-    await chefDeFileRepository.delete({});
-    await habilitationRepository.delete({});
+    await mandataireRepository.deleteAll();
+    await clientRepository.deleteAll();
+    await chefDeFileRepository.deleteAll();
+    await habilitationRepository.deleteAll();
   });
 
   async function createClient(props: Partial<Client2> = {}): Promise<Client2> {

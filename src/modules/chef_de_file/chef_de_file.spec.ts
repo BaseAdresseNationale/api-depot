@@ -31,7 +31,9 @@ describe('CHEF_DE_FILE MODULE', () => {
 
   beforeAll(async () => {
     // INIT DB
-    postgresContainer = await new PostgreSqlContainer().start();
+    postgresContainer = await new PostgreSqlContainer(
+      'postgres:13.3-alpine',
+    ).start();
     postgresClient = new Client({
       host: postgresContainer.getHost(),
       port: postgresContainer.getPort(),
@@ -80,7 +82,7 @@ describe('CHEF_DE_FILE MODULE', () => {
   });
 
   afterEach(async () => {
-    await chefDeFileRepository.delete({});
+    await chefDeFileRepository.deleteAll();
   });
 
   it('GET /chefs-de-file empty', async () => {

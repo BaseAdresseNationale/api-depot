@@ -62,7 +62,9 @@ describe('CLIENT MODULE', () => {
 
   beforeAll(async () => {
     // INIT DB
-    postgresContainer = await new PostgreSqlContainer().start();
+    postgresContainer = await new PostgreSqlContainer(
+      'postgres:13.3-alpine',
+    ).start();
     postgresClient = new Client({
       host: postgresContainer.getHost(),
       port: postgresContainer.getPort(),
@@ -118,9 +120,9 @@ describe('CLIENT MODULE', () => {
 
   afterEach(async () => {
     jest.clearAllMocks();
-    await clientRepository.delete({});
-    await mandataireRepository.delete({});
-    await chefDeFileRepository.delete({});
+    await clientRepository.deleteAll();
+    await mandataireRepository.deleteAll();
+    await chefDeFileRepository.deleteAll();
   });
 
   async function getClient(props: UpdateClientDTO): Promise<UpdateClientDTO> {
