@@ -118,9 +118,9 @@ describe('CLIENT MODULE', () => {
 
   afterEach(async () => {
     jest.clearAllMocks();
-    await clientRepository.delete({});
-    await mandataireRepository.delete({});
-    await chefDeFileRepository.delete({});
+    await clientRepository.deleteAll();
+    await mandataireRepository.deleteAll();
+    await chefDeFileRepository.deleteAll();
   });
 
   async function getClient(props: UpdateClientDTO): Promise<UpdateClientDTO> {
