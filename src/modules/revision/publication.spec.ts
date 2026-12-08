@@ -78,7 +78,9 @@ describe('PUBLICATION MODULE', () => {
 
   beforeAll(async () => {
     // INIT DB
-    postgresContainer = await new PostgreSqlContainer().start();
+    postgresContainer = await new PostgreSqlContainer(
+      'postgres:13.3-alpine',
+    ).start();
     postgresClient = new Client({
       host: postgresContainer.getHost(),
       port: postgresContainer.getPort(),
