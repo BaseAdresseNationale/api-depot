@@ -63,7 +63,7 @@
     "winston": "^3.15.0"
   },
   "devDependencies": {
-    "@nestjs/cli": "^10.0.0",
+    "@nestjs/cli": "^11.0.24",
     "@nestjs/schematics": "^10.0.0",
     "@nestjs/testing": "^10.0.0",
     "@testcontainers/postgresql": "^11.14.0",
