@@ -115,7 +115,10 @@ export class ClientController {
     @Body() body: UpdateClientDTO,
     @Res() res: Response,
   ) {
-    const client: Client = await this.clientService.updateOne(req.client, body);
+    const client: Client = await this.clientService.updateOne(
+      req.client,
+      body ?? {},
+    );
     const clientSafe: Omit<Client, 'token'> =
       this.clientService.filterSensitiveFields(client);
     res.status(HttpStatus.OK).json(clientSafe);
@@ -133,12 +136,12 @@ export class ClientController {
   @UseGuards(AdminGuard)
   async updateChefDeFile(
     @Req() req: CustomRequest,
-    @Body() { perimeters }: UpdateChefDeFilePerimeterDTO,
+    @Body() body: UpdateChefDeFilePerimeterDTO,
     @Res() res: Response,
   ) {
     const chefDeFile = await this.chefDeFileService.updatePerimeters(
       req.client.chefDeFileId,
-      perimeters,
+      body?.perimeters,
     );
     res.status(HttpStatus.OK).json(chefDeFile);
   }

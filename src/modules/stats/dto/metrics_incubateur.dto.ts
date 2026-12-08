@@ -25,13 +25,3 @@ export class MetricsIncubateurDTO {
   @ApiProperty({ type: () => MetricsCommune, isArray: true })
   results?: MetricsCommune[];
 }
-
-export class OffsetDTO {
-  @ApiProperty({ default: 0, required: false })
-  offset: number;
-}
-
-export class LimitDTO {
-  @ApiProperty({ default: 1000, required: false })
-  limit: number;
-}
