@@ -45,7 +45,7 @@
     "class-validator": "^0.14.1",
     "csv-parser": "^3.0.0",
     "date-fns": "^3.6.0",
-    "express-session": "^1.18.0",
+    "express-session": "^1.19.0",
     "handlebars": "^4.7.10",
     "hasha": "^5.2.2",
     "jsonwebtoken": "^9.0.2",
