@@ -188,7 +188,7 @@ export class PublicationController {
     const revision: Revision = await this.revisionService.publishOneWithLock(
       req.revision,
       req.client,
-      body.habilitationId,
+      body?.habilitationId,
     );
 
     const revisionWithClient: RevisionWithClientDTO =
