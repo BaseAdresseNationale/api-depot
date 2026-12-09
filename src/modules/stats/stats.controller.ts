@@ -24,11 +24,7 @@ import { DateFromToQuery } from './dto/date_to_from.dto';
 import { StatService } from './stats.service';
 import { FirstPublicationDTO } from './dto/first_pulication.dto';
 import { PublicationDTO } from './dto/publication.dto';
-import {
-  LimitDTO,
-  MetricsIncubateurDTO,
-  OffsetDTO,
-} from './dto/metrics_incubateur.dto';
+import { MetricsIncubateurDTO } from './dto/metrics_incubateur.dto';
 
 @ApiTags('stats')
 @Controller('stats')
@@ -82,8 +78,16 @@ export class StatController {
     summary: 'Metrics incubateur',
     operationId: 'metricsIncubateur',
   })
-  @ApiQuery({ name: 'offset', type: OffsetDTO, required: false })
-  @ApiQuery({ name: 'limit', type: LimitDTO, required: false })
+  @ApiQuery({
+    name: 'offset',
+    required: false,
+    schema: { type: 'number', default: 0 },
+  })
+  @ApiQuery({
+    name: 'limit',
+    required: false,
+    schema: { type: 'number', default: 1000 },
+  })
   @ApiResponse({
     status: HttpStatus.OK,
     type: MetricsIncubateurDTO,

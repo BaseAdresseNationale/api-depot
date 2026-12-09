@@ -84,7 +84,7 @@ export class ChefDeFileController {
   ) {
     const chefDeFile: ChefDeFile = await this.chefDeFileService.updateOne(
       req.chefDeFile.id,
-      body,
+      body ?? {},
     );
     res.status(HttpStatus.OK).json(chefDeFile);
   }
