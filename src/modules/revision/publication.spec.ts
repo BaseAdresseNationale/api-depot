@@ -846,7 +846,10 @@ describe('PUBLICATION MODULE', () => {
         isReady: true,
       });
 
-      revisionService.publishOneWithLock(revision1, client);
+      const firstPublication = revisionService.publishOneWithLock(
+        revision1,
+        client,
+      );
 
       await expect(
         revisionService.publishOneWithLock(revision2, client),
@@ -856,6 +859,10 @@ describe('PUBLICATION MODULE', () => {
           HttpStatus.PRECONDITION_FAILED,
         ),
       );
+
+      // On attend la fin de la 1re publication : sinon le afterEach vide les
+      // tables pendant qu'elle tourne encore (test instable en CI)
+      await firstPublication;
     });
   });
 });

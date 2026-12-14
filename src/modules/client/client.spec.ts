@@ -387,7 +387,7 @@ describe('CLIENT MODULE', () => {
   });
 
   it('PUT /clients/:id 400', async () => {
-    const change = getClient({
+    const change = await getClient({
       nom: 'client_test',
       isActive: false,
     });
@@ -400,7 +400,7 @@ describe('CLIENT MODULE', () => {
   });
 
   it('PUT /clients/:id 404', async () => {
-    const change = getClient({
+    const change = await getClient({
       nom: 'client_test',
       isActive: false,
     });
