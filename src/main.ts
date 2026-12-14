@@ -1,4 +1,5 @@
 import { NestFactory } from '@nestjs/core';
+import { NestExpressApplication } from '@nestjs/platform-express';
 import * as session from 'express-session';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { ValidationPipe } from '@nestjs/common';
@@ -8,10 +9,13 @@ import { WinstonLogger } from './modules/logger/logger.service';
 import { Logger } from './lib/utils/logger.utils';
 
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule, {
+  const app = await NestFactory.create<NestExpressApplication>(AppModule, {
     logger: new WinstonLogger(Logger),
     cors: true,
   });
+  // Express 5 utilise le parser "simple" par défaut : on garde le parser
+  // "extended" d'Express 4 (ex: ?codesCommunes[]=91534 sur /current-revisions)
+  app.set('query parser', 'extended');
 
   const config = new DocumentBuilder()
     .setTitle('API depot')

@@ -84,7 +84,7 @@ export class MandataireController {
   ) {
     const mandataire: Mandataire = await this.mandataireService.updateOne(
       req.mandataire.id,
-      body,
+      body ?? {},
     );
     res.status(HttpStatus.OK).json(mandataire);
   }

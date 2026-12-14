@@ -1,4 +1,4 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 
 export interface PublishedBal {
   total: number;
@@ -10,7 +10,7 @@ export class PublicationDTO {
   @ApiProperty({ required: false, nullable: false })
   date: string;
 
-  @ApiProperty({
+  @ApiPropertyOptional({
     type: 'object',
     additionalProperties: {
       oneOf: [
@@ -24,7 +24,6 @@ export class PublicationDTO {
         },
       ],
     },
-    required: false,
     nullable: false,
   })
   publishedBAL: Record<string, PublishedBal>;

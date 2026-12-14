@@ -122,9 +122,10 @@ export class HabilitationController {
   @ApiBearerAuth('client-token')
   @UseGuards(ClientGuard)
   async habilitationsAreValid(
-    @Body() { ids }: FindManyHabilitationDTO,
+    @Body() body: FindManyHabilitationDTO,
     @Res() res: Response,
   ) {
+    const { ids } = body ?? {};
     const habilitations: Habilitation[] =
       await this.habilitationService.findMany({
         id: In(ids),
