@@ -15,6 +15,8 @@ import { Validation } from './revision.entity';
 import { Client } from '../client/client.entity';
 import { BanService } from '../ban/ban.service';
 
+const FORMAT_BAL_SUPPORTED = ['1.4', '1.5'];
+
 @Injectable()
 export class ValidationService {
   constructor(
@@ -150,6 +152,10 @@ export class ValidationService {
 
     if (rowsCountLast * 0.2 < rowsCountLast - rowsCount) {
       warnings.push('rows.delete_many_addresses');
+    }
+
+    if (!FORMAT_BAL_SUPPORTED.includes(profile)) {
+      errors.push(`rows.format-${profile}-is-no-longer-supported`);
     }
 
     return {
